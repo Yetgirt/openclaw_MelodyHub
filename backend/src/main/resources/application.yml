@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: melodyhub
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:melodyhub;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      continue-on-error: true
+
+  # 文件上传配置
+  file:
+    upload-dir: ./uploads
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.melodyhub.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT 配置
+jwt:
+  secret: melodyhub-jwt-secret-key-2026-super-secure-key-at-least-256-bits
+  expiration: 604800000  # 7天
+
+# 文件上传配置
+file:
+  upload-path: ./uploads
+  music-path: ./uploads/music
+  cover-path: ./uploads/covers
+  allowed-types: mp3,wav,flac,m4a,ogg
+  max-size: 52428800  # 50MB
+
+# 日志配置
+logging:
+  level:
+    com.melodyhub: debug
